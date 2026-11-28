@@ -1,52 +1,33 @@
-# sv
+# SuperGalileo
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+> [!IMPORTANT]
+> Este repositorio ha sido migrado a Forgejo y **no recibirá más actualizaciones**.
 
-## Creating a project
+## Migración del repositorio
 
-If you're seeing this, you've probably already done this step. Congrats!
+El desarrollo y mantenimiento de SuperGalileo continuará en la instancia de Forgejo de la Red Natrium.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+Puedes acceder al nuevo repositorio desde el siguiente enlace:
 
-To recreate this project with the same configuration:
+**[Nuevo repositorio de SuperGalileo](https://git.16w.eu/EuskadiTech/SuperGalileo)**
 
-```sh
-# recreate this project
-npx sv@0.16.6 create --template minimal --no-types --add prettier eslint paraglide="languageTags:es, en, eu+demo:no" --install npm supergalileo
-```
+Todas las nuevas versiones, correcciones de errores y mejoras se publicarán exclusivamente en el nuevo repositorio.
 
-## Developing
+## Migración de la aplicación web
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+La aplicación web de SuperGalileo también ha sido trasladada a una nueva dirección:
 
-```sh
-npm run dev
+**[https://supergalileo.tech.eus](https://supergalileo.tech.eus)**
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+Recomendamos actualizar tus marcadores y accesos directos.
 
-## Monederos y cobros de cafetería
+## Estado de este repositorio
 
-En **Monederos** se pueden consultar movimientos y saldos, registrar operaciones en el datáfono y seleccionar el monedero con un QR. El historial muestra un calendario con los ingresos, gastos y su diferencia por día; al seleccionar una fecha aparecen sus movimientos visibles. El color indica el volumen de ingresos más gastos en relación con el día de mayor actividad del mes, no la diferencia. Los totales incluyen operaciones completadas, incluso archivadas, pero no transferencias. Desde una comanda o desde cocina, **Cobrar** abre el datáfono con el importe y la persona de la comanda. Al cobrarla desaparece de las listas activas; al revertir el ticket vuelve a aparecer.
+Este repositorio permanecerá disponible únicamente como referencia histórica.
 
-El módulo usa la base PouchDB activa y el mismo acceso que el resto de la aplicación. `personas:*` conserva `Monedero_Balance` como saldo inicial; los nuevos tickets `pagos:*` con `WalletLedger` aportan los cambios al saldo. Si ya hay tickets históricos sin esa marca, se muestran sin volver a aplicar sus importes. No se importan datos de otras bases ni se activa la promoción de recargas, que estaba deshabilitada en el módulo anterior.
+- No recibirá nuevas versiones.
+- No recibirá correcciones de errores.
+- No recibirá actualizaciones de seguridad.
+- El desarrollo continuará exclusivamente en Forgejo.
 
-Cada movimiento registra sus efectos en un solo documento. La sincronización entre dispositivos es eventual: para evitar que dos cobros simultáneos usen el mismo saldo, opera desde un único terminal si los dispositivos no están sincronizados.
-
-Pruebas del módulo: `node --test tests/wallets.test.js`.
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Gracias por utilizar SuperGalileo.

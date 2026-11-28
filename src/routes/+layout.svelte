@@ -2,6 +2,7 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import '$lib/assets/style.css';
 	import Header from '$lib/comp/Header.svelte';
+	import Migration from '$lib/comp/Migration.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { Toaster } from 'svelte5-toaster'
 	let { children } = $props();
@@ -17,6 +18,7 @@
 		: `hsl(${currentSyncRandomInt}deg 40% 30%)`} />
 </svelte:head>
 
+<Migration />
 <div
 	class="shell"
 	style:--accent={currentSyncRandomInt === null
